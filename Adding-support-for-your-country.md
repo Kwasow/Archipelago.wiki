@@ -37,15 +37,15 @@ Or with progressive taxes:
     + Rate: Progressive
     + What is taxed: income _(meaning the interests)_
     + Brackets:
-        - 0 - 999.99: 0%
-        - 1000 - 4999.99: 10%
+        - 0 - 1000: 0%
+        - 1000 - 5000: 10%
         - 5000+ : 15%
     + Taxation: automatic
 * Investment accounts
     + Rate: Progressive
     + What is taxed: savings _(meaning the amount you hold)_
-        - 0 - 999.99: 0%
-        - 1000 - 4999.99: 10%
+        - 0 - 1000: 0%
+        - 1000 - 5000: 10%
         - 5000+ : 15%
     + Taxation: automatic
 * Stocks
@@ -59,10 +59,76 @@ Or with progressive taxes:
 <summary>As JSON</summary>
 
 ***
-
+An example json is:
+```json
+{
+  "full name": "Poland",
+  "country code": "PL",
+  "taxes": {
+    "savings": {
+      "taxed": "income",
+      "automatic": true,
+      "brackets": [
+        [
+          0,
+          -1,
+          19
+        ]
+      ]
+    },
+    "investment": {
+      "taxed": "income",
+      "automatic": true,
+      "brackets": [
+        [
+          0,
+          -1,
+          19
+        ]
+      ]
+    },
+    "stock": {
+      "taxed": "income",
+      "automatic": false,
+      "brackets": [
+        [
+          0,
+          -1,
+          19
+        ]
+      ]
+    }
+  }
+}
 ```
+Fields:
 
-```
+`full name` the name of your country in English
+
+`country code` the 2-letter country code
+
+`taxes` an object containing tax details
+
+We assume cash savings are not taxed - please mention it in the issue if it is taxed in your country.
+
+`savings` a savings account (usually with access to the money all the time, with monthly interests) - often taxed the same way as investments
+
+`investments` an investment
+
+`stock` from a stock exchange
+
+Each of these last 3 objects hold:
+
+`taxed` information whether it's your income or savings that are taxed (can be `"income"` or `"savings"`)
+
+`automatic` whether the tax is subtracted automatically or not (`true|false`)
+
+`brackets` an array of arrays, containing the different tax policies for different amounts. Each of the array should contain 3 integer values:
+1. The starting value of the bracket (inclusive)
+2. The ending value of the bracket (exclusive) - -1 will be treated as unlimited
+3. The tax amount (in percents)
+
+If the rate is flat, then there is only one bracket, from 0 to -1 (infinity)
 
 </details>
 
