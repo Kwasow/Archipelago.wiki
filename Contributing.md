@@ -1,2 +1,2 @@
-* Reporting or fixing bugs
-* Adding support for your country
+* [[Reporting and fixing bugs]]
+* [[Adding support for your country]]
