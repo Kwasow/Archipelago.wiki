@@ -52,6 +52,9 @@ Or with progressive taxes:
     + Rate: Flat, 19%
     + Taxation: manual _(meaning the user has to take care of it on their own)_
 
+Apart from these please provide the currency symbol, ex. for the USA it would be "$". If there are multiple options, as
+"$" and "USD", please use the one that is commonly used.
+
 </details>
 
 <details>
@@ -64,6 +67,7 @@ An example json is:
 {
   "full name": "Poland",
   "country code": "PL",
+  "currency symbol": "zł",
   "taxes": {
     "savings": {
       "taxed": "income",
@@ -106,6 +110,8 @@ Fields:
 `full name` the name of your country in English
 
 `country code` the 2-letter country code
+
+`currency symbol` is the most commonly used symbol of the currency (ex. "$")
 
 `taxes` an object containing tax details
 
