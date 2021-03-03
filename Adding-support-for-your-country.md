@@ -20,7 +20,6 @@ You can create the details in two forms:
 ***
 
 This is an example for providing the details:
-* Cash - not taxed
 * Savings accounts - taxed:
     + Rate: Flat, 19%
     + Taxation: automatic _(meaning subtracted automatically)_
@@ -30,9 +29,11 @@ This is an example for providing the details:
 * Stocks
     + Rate: Flat, 19%
     + Taxation: manual _(meaning the user has to take care of it on their own)_
+* Cryptocurrencies
+    + Rate: Flat, 19%
+    + Taxation: manual _(meaning the user has to take care of it on their own)_
 
 Or with progressive taxes:
-* Cash - not taxed
 * Savings accounts - taxed:
     + Rate: Progressive
     + What is taxed: income _(meaning the interests)_
@@ -49,6 +50,9 @@ Or with progressive taxes:
         - 5000+ : 15%
     + Taxation: automatic
 * Stocks
+    + Rate: Flat, 19%
+    + Taxation: manual _(meaning the user has to take care of it on their own)_
+* Cryptocurrencies
     + Rate: Flat, 19%
     + Taxation: manual _(meaning the user has to take care of it on their own)_
 
@@ -100,6 +104,17 @@ An example json is:
           19
         ]
       ]
+    },
+    "crypto": {
+      "taxed": "income",
+      "automatic": false,
+      "brackets": [
+        [
+          0,
+          -1,
+          19
+        ]
+      ]
     }
   }
 }
@@ -114,13 +129,13 @@ Fields:
 
 `taxes` an object containing tax details
 
-We assume cash savings are not taxed - please mention it in the issue if it is taxed in your country.
-
 `savings` a savings account (usually with access to the money all the time, with monthly interests) - often taxed the same way as investments
 
 `investments` an investment
 
 `stock` from a stock exchange
+
+`crypto` earnings from cryptocurrencies
 
 Each of these last 3 objects hold:
 
