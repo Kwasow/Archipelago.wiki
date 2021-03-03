@@ -52,8 +52,7 @@ Or with progressive taxes:
     + Rate: Flat, 19%
     + Taxation: manual _(meaning the user has to take care of it on their own)_
 
-Apart from these please provide the currency symbol, ex. for the USA it would be "$". If there are multiple options, as
-"$" and "USD", please use the one that is commonly used.
+Apart from these please provide the currency symbol, ex. "USD", "EUR", "PLN".
 
 </details>
 
